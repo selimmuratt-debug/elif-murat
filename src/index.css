@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fredoka", "Nunito", system-ui, sans-serif;
+  --font-sans: "Nunito", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: #FFFDF7;
+    color: #1E293B;
+  }
+
+  h1, h2, h3, .font-serif-display, .font-playful {
+    font-family: var(--font-display);
+  }
+}
+
+/* Cheerful sunlit kindergarten background with soft watercolor washes and subtle dot texture */
+.kindergarten-canvas {
+  background-color: #FFFDF6;
+  background-image:
+    radial-gradient(circle at 8% 12%, rgba(254, 240, 138, 0.42) 0%, transparent 32%),
+    radial-gradient(circle at 92% 10%, rgba(186, 230, 253, 0.45) 0%, transparent 34%),
+    radial-gradient(circle at 86% 82%, rgba(254, 205, 211, 0.35) 0%, transparent 34%),
+    radial-gradient(circle at 12% 86%, rgba(187, 247, 208, 0.38) 0%, transparent 32%),
+    radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+  background-attachment: fixed;
+}
+
+/* Rainbow crayon ribbon for top edge */
+.rainbow-ribbon {
+  background: linear-gradient(
+    90deg,
+    #EF4444 0%,
+    #F97316 20%,
+    #FACC15 40%,
+    #22C55E 60%,
+    #0EA5E9 80%,
+    #EC4899 100%
+  );
+}
+
+/* Realistic fabric ripple for the waving Turkish Flag */
+@keyframes flagFlutter {
+  0% {
+    transform: perspective(480px) rotateY(-4deg) skewY(0.8deg) scaleX(0.99);
+  }
+  25% {
+    transform: perspective(480px) rotateY(3deg) skewY(-1.1deg) scaleX(1);
+  }
+  50% {
+    transform: perspective(480px) rotateY(-2.5deg) skewY(0.9deg) scaleX(0.985);
+  }
+  75% {
+    transform: perspective(480px) rotateY(4deg) skewY(-0.7deg) scaleX(1);
+  }
+  100% {
+    transform: perspective(480px) rotateY(-4deg) skewY(0.8deg) scaleX(0.99);
+  }
+}
+
+@keyframes flagSheen {
+  0% {
+    transform: translateX(-65%) skewX(-16deg);
+    opacity: 0.32;
+  }
+  50% {
+    transform: translateX(35%) skewX(-16deg);
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateX(135%) skewX(-16deg);
+    opacity: 0.25;
+  }
+}
+
+@keyframes flagFold {
+  0%, 100% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(6px);
+  }
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.turkish-flag-wave {
+  transform-origin: left center;
+  animation: flagFlutter 4.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.turkish-flag-sheen {
+  animation: flagSheen 3.4s linear infinite;
+  will-change: transform, opacity;
+}
+
+.turkish-flag-fold {
+  animation: flagFold 2.3s ease-in-out infinite;
+  will-change: transform;
+}
+
+.gentle-float {
+  animation: gentleFloat 5s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .turkish-flag-wave,
+  .turkish-flag-sheen,
+  .turkish-flag-fold,
+  .gentle-float {
+    animation: none;
+  }
+}
