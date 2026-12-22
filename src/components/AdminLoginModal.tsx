@@ -20,7 +20,8 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (username.trim().toLowerCase() === 'burak' && password === '123456') {
+    const normalizedUser = username.trim().toLowerCase();
+    if ((normalizedUser === 'burak' || normalizedUser === 'elif') && password === '123456') {
       setError('');
       setUsername('');
       setPassword('');

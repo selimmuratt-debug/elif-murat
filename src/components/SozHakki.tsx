@@ -138,11 +138,12 @@ export const SozHakki: React.FC<SozHakkiProps> = ({
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
           <h2 className="text-2xl font-bold text-[#0F172A] tracking-tight">
-            Söz Hakkı Seçici
+            6 Yaş Grubu Söz Hakkı Seçici
           </h2>
           <p className="text-sm font-medium text-[#475569] mt-1">
-            Sınıftaki {students.length} miniğimiz arasından parmak kaldıranlara
-            veya tüm sınıfa eğlenceli ve adil şekilde söz hakkı verin.
+            6 yaş sınıfımızdaki {students.length} miniğimiz arasından parmak
+            kaldıranlara veya tüm sınıfa eğlenceli ve adil şekilde söz hakkı
+            verin.
           </p>
         </div>
 

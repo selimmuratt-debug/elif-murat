@@ -6,6 +6,7 @@ import {
   Plus,
   Trash2,
 } from 'lucide-react';
+import { PRESCHOOL_ACTIVITIES } from '../data/initialData';
 import { HomeworkAssignment } from '../types/portal';
 import {
   buildGoogleCalendarUrl,
@@ -36,12 +37,18 @@ export const HomeworkBoard: React.FC<HomeworkBoardProps> = ({
   onDeleteAssignment,
 }) => {
   const [showForm, setShowForm] = useState(false);
+  const [activityFilter, setActivityFilter] = useState<string>('all');
   const [title, setTitle] = useState('');
   const [weekLabel, setWeekLabel] = useState('3. Hafta');
-  const [subject, setSubject] = useState('Etkinlik');
+  const [subject, setSubject] = useState(PRESCHOOL_ACTIVITIES[0]);
   const [dueDate, setDueDate] = useState('2026-12-29');
   const [dueTime, setDueTime] = useState('18:00');
   const [description, setDescription] = useState('');
+
+  const filteredAssignments =
+    activityFilter === 'all'
+      ? assignments
+      : assignments.filter((a) => a.subject === activityFilter);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -50,7 +57,7 @@ export const HomeworkBoard: React.FC<HomeworkBoardProps> = ({
     onAddAssignment({
       title: title.trim(),
       weekLabel: weekLabel.trim() || 'Genel',
-      subject: subject.trim() || 'Etkinlik',
+      subject: subject.trim() || PRESCHOOL_ACTIVITIES[0],
       description: description.trim(),
       dueDate,
       dueTime: dueTime || '18:00',
@@ -66,11 +73,11 @@ export const HomeworkBoard: React.FC<HomeworkBoardProps> = ({
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
           <h2 className="text-2xl font-bold text-[#0F172A] tracking-tight">
-            Haftalık Ödevler &amp; Ev Etkinlikleri
+            6 Yaş Haftalık Ev Etkinlikleri &amp; Ödevler
           </h2>
           <p className="text-sm font-medium text-[#475569] mt-1">
-            Velilerimiz ve öğrencilerimiz her ödevi tek tıkla Google Takvimine
-            ekleyip otomatik bildirim alabilir.
+            Matematik, fen, sanat ve drama etkinliklerini tek tıkla Google
+            Takvimine ekleyip otomatik bildirim alabilirsiniz.
           </p>
         </div>
 
@@ -81,8 +88,28 @@ export const HomeworkBoard: React.FC<HomeworkBoardProps> = ({
             className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-[#F97316] hover:bg-[#EA580C] rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
-            <span>{showForm ? 'Formu Kapat' : 'Yeni Ödev Ekle'}</span>
+            <span>{showForm ? 'Formu Kapat' : 'Yeni Etkinlik Ekle'}</span>
           </button>
+        )}
+      </div>
+
+      {/* Activity Filter Tabs */}
+      <div className="flex items-center gap-1 p-1.5 bg-[#FFEDD5]/75 border border-[#FED7AA] rounded-xl overflow-x-auto">
+        {['all', 'Matematik Etkinliği', 'Fen Etkinliği', 'Sanat Etkinliği', 'Drama Etkinliği'].map(
+          (act) => (
+            <button
+              key={act}
+              type="button"
+              onClick={() => setActivityFilter(act)}
+              className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                activityFilter === act
+                  ? 'bg-[#F97316] text-white shadow-xs'
+                  : 'text-[#9A3412] hover:bg-white/70'
+              }`}
+            >
+              {act === 'all' ? 'Tümü' : act}
+            </button>
+          )
         )}
       </div>
 
@@ -95,29 +122,33 @@ export const HomeworkBoard: React.FC<HomeworkBoardProps> = ({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="sm:col-span-2">
               <label className="block text-xs font-bold text-[#9A3412] mb-1">
-                Ödev / Etkinlik Başlığı
+                Etkinlik / Ödev Başlığı
               </label>
               <input
                 type="text"
                 required
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                placeholder="Örn: Renkli Yaprak Kolajı ve Aile Okuma Saati"
+                placeholder="Örn: Renkli Yaprak Kolajı veya Sayı Eşleştirme"
                 className="w-full px-3.5 py-2 text-sm bg-white border border-[#FDBA74] rounded-xl focus:outline-none focus:border-[#F97316]"
               />
             </div>
 
             <div>
               <label className="block text-xs font-bold text-[#9A3412] mb-1">
-                Alan / Etkinlik Türü
+                Okul Öncesi Etkinlik Türü
               </label>
-              <input
-                type="text"
+              <select
                 value={subject}
                 onChange={(e) => setSubject(e.target.value)}
-                placeholder="Örn: Sanat, Okuma, Oyun"
                 className="w-full px-3.5 py-2 text-sm bg-white border border-[#FDBA74] rounded-xl focus:outline-none focus:border-[#F97316]"
-              />
+              >
+                {PRESCHOOL_ACTIVITIES.map((act) => (
+                  <option key={act} value={act}>
+                    {act}
+                  </option>
+                ))}
+              </select>
             </div>
 
             <div>
@@ -193,15 +224,15 @@ export const HomeworkBoard: React.FC<HomeworkBoardProps> = ({
       )}
 
       {/* Assignment Feed */}
-      {assignments.length === 0 ? (
+      {filteredAssignments.length === 0 ? (
         <div className="bg-white border-2 border-[#FED7AA] rounded-2xl p-10 text-center">
           <p className="text-sm font-medium text-[#64748B]">
-            Henüz yayınlanmış haftalık ödev bulunmuyor.
+            Bu etkinlik türünde henüz yayınlanmış çalışma bulunmuyor.
           </p>
         </div>
       ) : (
         <div className="space-y-4">
-          {assignments.map((hw, idx) => {
+          {filteredAssignments.map((hw, idx) => {
             const googleCalUrl = buildGoogleCalendarUrl(hw);
             const cardAccent = CARD_TOP_ACCENTS[idx % CARD_TOP_ACCENTS.length];
             return (

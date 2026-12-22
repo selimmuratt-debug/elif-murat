@@ -206,11 +206,11 @@ export const StudentTracker: React.FC<StudentTrackerProps> = ({
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
           <h2 className="text-2xl font-bold text-[#0F172A] tracking-tight">
-            Haftalık Öğrenci Takibi
+            6 Yaş Grubu Haftalık Öğrenci Takibi
           </h2>
           <p className="text-sm font-medium text-[#475569] mt-1">
-            Miniklerimizin etkinlik ödevleri ve günlük devam durumları. Öğrenci
-            soyadları gizlilik için maskelenmiştir.
+            6 yaş anasınıfı öğrencilerimizin etkinlik ödevleri ve günlük devam
+            durumları. Öğrenci soyadları gizlilik için maskelenmiştir.
           </p>
         </div>
 

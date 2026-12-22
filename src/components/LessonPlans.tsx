@@ -6,6 +6,7 @@ import {
   Trash2,
   Upload,
 } from 'lucide-react';
+import { PRESCHOOL_ACTIVITIES } from '../data/initialData';
 import { LessonPlan } from '../types/portal';
 import { formatTurkishDate } from '../utils/calendar';
 
@@ -25,10 +26,11 @@ export const LessonPlans: React.FC<LessonPlansProps> = ({
   onDeleteLessonPlan,
 }) => {
   const [showForm, setShowForm] = useState(false);
+  const [activityFilter, setActivityFilter] = useState<string>('all');
   const [weekNumber, setWeekNumber] = useState(String(lessonPlans.length + 1));
   const [title, setTitle] = useState('');
-  const [subject, setSubject] = useState('Anasınıfı Etkinlik');
-  const [duration, setDuration] = useState('40 + 40 dk');
+  const [subject, setSubject] = useState(PRESCHOOL_ACTIVITIES[0]);
+  const [duration, setDuration] = useState('40 dk');
   const [objectives, setObjectives] = useState('');
   const [activities, setActivities] = useState('');
   const [fileName, setFileName] = useState<string | undefined>(undefined);
@@ -84,7 +86,7 @@ export const LessonPlans: React.FC<LessonPlansProps> = ({
       weekNumber: wkNum,
       weekLabel: `${wkNum}. Hafta`,
       title: title.trim(),
-      subject: subject.trim() || 'Genel',
+      subject: subject.trim() || PRESCHOOL_ACTIVITIES[0],
       duration: duration.trim() || '40 dk',
       objectives: objectives.trim(),
       activities: activities.trim(),
@@ -133,18 +135,20 @@ export const LessonPlans: React.FC<LessonPlansProps> = ({
     }
   };
 
-  const sortedPlans = [...lessonPlans].sort((a, b) => a.weekNumber - b.weekNumber);
+  const sortedPlans = [...lessonPlans]
+    .filter((p) => activityFilter === 'all' || p.subject === activityFilter)
+    .sort((a, b) => a.weekNumber - b.weekNumber);
 
   return (
     <div className="space-y-5">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
           <h2 className="text-2xl font-bold text-[#0F172A] tracking-tight">
-            Haftalık Ders Planları
+            6 Yaş Okul Öncesi Etkinlik &amp; Ders Planları
           </h2>
           <p className="text-sm font-medium text-[#475569] mt-1">
-            Haftalık kazanımlar, oyun-etkinlik akışı ve yüklenen plan
-            dokümanları.
+            Matematik, fen, sanat, drama ve hareket etkinliklerine ait haftalık
+            kazanımlar ve yüklenen plan dosyaları.
           </p>
         </div>
 
@@ -155,8 +159,28 @@ export const LessonPlans: React.FC<LessonPlansProps> = ({
             className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-[#10B981] hover:bg-[#059669] rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
-            <span>{showForm ? 'Formu Kapat' : 'Ders Planı Ekle / Yükle'}</span>
+            <span>{showForm ? 'Formu Kapat' : 'Etkinlik Planı Ekle / Yükle'}</span>
           </button>
+        )}
+      </div>
+
+      {/* Preschool Activity Type Filter */}
+      <div className="flex items-center gap-1 p-1.5 bg-[#DCFCE7]/80 border border-[#BBF7D0] rounded-xl overflow-x-auto">
+        {['all', 'Matematik Etkinliği', 'Fen Etkinliği', 'Sanat Etkinliği', 'Drama Etkinliği'].map(
+          (act) => (
+            <button
+              key={act}
+              type="button"
+              onClick={() => setActivityFilter(act)}
+              className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                activityFilter === act
+                  ? 'bg-[#10B981] text-white shadow-xs'
+                  : 'text-[#065F46] hover:bg-white/70'
+              }`}
+            >
+              {act === 'all' ? 'Tümü' : act}
+            </button>
+          )
         )}
       </div>
 
@@ -183,15 +207,19 @@ export const LessonPlans: React.FC<LessonPlansProps> = ({
 
             <div>
               <label className="block text-xs font-bold text-[#065F46] mb-1">
-                Etkinlik Alanı
+                Etkinlik Türü (6 Yaş)
               </label>
-              <input
-                type="text"
+              <select
                 value={subject}
                 onChange={(e) => setSubject(e.target.value)}
-                placeholder="Örn: Oyun & Hareket, Sanat"
                 className="w-full px-3 py-2 text-sm bg-white border border-[#6EE7B7] rounded-xl focus:outline-none focus:border-[#059669]"
-              />
+              >
+                {PRESCHOOL_ACTIVITIES.map((act) => (
+                  <option key={act} value={act}>
+                    {act}
+                  </option>
+                ))}
+              </select>
             </div>
 
             <div>

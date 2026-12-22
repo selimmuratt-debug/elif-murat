@@ -35,14 +35,15 @@ export function buildGoogleCalendarUrl(assignment: HomeworkAssignment): string {
   const start = formatCalendarDateTime(assignment.dueDate, assignment.dueTime, 0);
   const end = formatCalendarDateTime(assignment.dueDate, assignment.dueTime, 60);
 
-  const title = `[Ödev] ${assignment.title} (${assignment.weekLabel})`;
+  const title = `[6 Yaş Etkinlik] ${assignment.title} (${assignment.weekLabel})`;
   const details = [
-    `Ders / Konu: ${assignment.subject}`,
+    `Etkinlik Alanı: ${assignment.subject}`,
+    `Yaş Grubu: 6 Yaş Grubu`,
     `Hafta: ${assignment.weekLabel}`,
     '',
     assignment.description,
     '',
-    'Burak Turgut Eğitim Portalı üzerinden eklendi.',
+    'Elif Murat Anasınıfı Portalı (6 Yaş Grubu) üzerinden eklendi.',
   ].join('\n');
 
   const params = new URLSearchParams({
@@ -75,11 +76,11 @@ export function downloadAssignmentIcs(assignment: HomeworkAssignment): void {
   const icsLines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Burak Turgut Egitim Portali//TR',
+    'PRODID:-//Elif Murat Anasinifi Portali 6 Yas//TR',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
     'BEGIN:VEVENT',
-    `UID:${assignment.id}@burakturgutportal.local`,
+    `UID:${assignment.id}@elifmuratanasinifi.local`,
     `DTSTAMP:${nowStamp}`,
     `DTSTART;TZID=Europe/Istanbul:${start}`,
     `DTEND;TZID=Europe/Istanbul:${end}`,

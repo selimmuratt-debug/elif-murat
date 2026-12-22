@@ -22,12 +22,12 @@ import {
 
 const STORAGE_KEY = 'burak_turgut_portal_state_v1';
 const ADMIN_SESSION_KEY = 'burak_turgut_admin_session_v1';
-const CANVA_GAME_MIGRATION_KEY = 'burak_turgut_game_canva1_migrated';
+const PRESCHOOL_6YAS_MIGRATION_KEY = 'elif_murat_6yas_preschool_v2';
 
 const NAV_ITEMS: { id: PortalSection; label: string }[] = [
   { id: 'tracking', label: 'Öğrenci Takibi' },
-  { id: 'homework', label: 'Haftalık Ödevler' },
-  { id: 'plans', label: 'Ders Planları' },
+  { id: 'homework', label: 'Ev Etkinlikleri' },
+  { id: 'plans', label: 'Etkinlik Planları' },
   { id: 'notes', label: 'Notlar & Kaynaklar' },
   { id: 'sozhakki', label: 'Söz Hakkı' },
 ];
@@ -36,13 +36,18 @@ function loadInitialState(): PortalState {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) {
-      localStorage.setItem(CANVA_GAME_MIGRATION_KEY, 'true');
+      localStorage.setItem(PRESCHOOL_6YAS_MIGRATION_KEY, 'true');
       return INITIAL_PORTAL_STATE;
     }
     const parsed = JSON.parse(raw) as Partial<PortalState>;
     let games = parsed.games ?? INITIAL_PORTAL_STATE.games;
+    let assignments = parsed.assignments ?? INITIAL_PORTAL_STATE.assignments;
+    let lessonPlans = parsed.lessonPlans ?? INITIAL_PORTAL_STATE.lessonPlans;
+    let resources = parsed.resources ?? INITIAL_PORTAL_STATE.resources;
+    let weeks = parsed.weeks ?? INITIAL_PORTAL_STATE.weeks;
 
-    if (!localStorage.getItem(CANVA_GAME_MIGRATION_KEY)) {
+    // One-time upgrade to 6 Yaş Okul Öncesi curriculum while keeping user's added games & students
+    if (!localStorage.getItem(PRESCHOOL_6YAS_MIGRATION_KEY)) {
       const canvaGame = INITIAL_PORTAL_STATE.games.find(
         (g) => g.id === 'game-canva-1'
       );
@@ -52,16 +57,20 @@ function loadInitialState(): PortalState {
       ) {
         games = [canvaGame, ...games];
       }
-      localStorage.setItem(CANVA_GAME_MIGRATION_KEY, 'true');
+      assignments = INITIAL_PORTAL_STATE.assignments;
+      lessonPlans = INITIAL_PORTAL_STATE.lessonPlans;
+      resources = INITIAL_PORTAL_STATE.resources;
+      weeks = INITIAL_PORTAL_STATE.weeks;
+      localStorage.setItem(PRESCHOOL_6YAS_MIGRATION_KEY, 'true');
     }
 
     return {
       students: parsed.students ?? INITIAL_PORTAL_STATE.students,
-      weeks: parsed.weeks ?? INITIAL_PORTAL_STATE.weeks,
+      weeks,
       games,
-      assignments: parsed.assignments ?? INITIAL_PORTAL_STATE.assignments,
-      lessonPlans: parsed.lessonPlans ?? INITIAL_PORTAL_STATE.lessonPlans,
-      resources: parsed.resources ?? INITIAL_PORTAL_STATE.resources,
+      assignments,
+      lessonPlans,
+      resources,
       classroomStudents:
         parsed.classroomStudents ?? INITIAL_PORTAL_STATE.classroomStudents,
     };
@@ -376,7 +385,7 @@ export default function App() {
             onClick={() => setActiveSection('tracking')}
             className="font-playful text-xl font-bold tracking-tight text-[#0F172A] whitespace-nowrap shrink-0 cursor-pointer focus:outline-none"
           >
-            Burak Turgut
+            Elif Murat
           </button>
 
           {/* Zone 2: 5 Concise Single-Line Nav Links */}
@@ -419,7 +428,7 @@ export default function App() {
                 className="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold text-[#9F1239] bg-[#FFE4E6] hover:bg-[#FECDD3] rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <LogOut className="w-3.5 h-3.5 text-[#E11D48]" />
-                <span>Çıkış Yap (burak)</span>
+                <span>Çıkış Yap (Yönetici)</span>
               </button>
             ) : (
               <button
@@ -517,12 +526,16 @@ export default function App() {
             <WavingTurkishFlag />
 
             <h1 className="mt-4 font-playful text-2xl sm:text-4xl font-bold text-[#0F172A] tracking-tight text-balance">
-              Burak Turgut Anasınıfı Portalı
+              Elif Murat Anasınıfı Portalı
             </h1>
 
-            <p className="mt-2 text-sm sm:text-[15px] font-semibold text-[#334155] max-w-2xl">
-              Renkli oyun köşesi, haftalık öğrenci takibi, ev etkinlikleri, ders
-              planları ve söz hakkı seçici.
+            <div className="mt-1.5 text-sm font-bold text-[#EA580C]">
+              6 Yaş Grubu · Okul Öncesi Eğitim Sınıfı
+            </div>
+
+            <p className="mt-1.5 text-sm sm:text-[15px] font-semibold text-[#334155] max-w-2xl">
+              Matematik, fen, sanat ve drama etkinlikleri, renkli oyun köşesi,
+              haftalık takip ve söz hakkı seçici.
             </p>
 
             {isAdmin && (
@@ -615,7 +628,7 @@ export default function App() {
       <footer className="border-t-2 border-[#E2E8F0] bg-white/85 mt-10">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-semibold text-[#64748B]">
           <span className="font-playful text-sm text-[#0F172A]">
-            Burak Turgut Anasınıfı Portalı
+            Elif Murat Anasınıfı Portalı · 6 Yaş Grubu
           </span>
           <span>
             Veliler ve öğrenciler tüm içerikleri takip edebilir; düzenleme
